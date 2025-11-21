@@ -1,6 +1,6 @@
 "use client"
 import { useState, useRef, useEffect } from "react"
-import { Home, MessageCircle, Plus, Grid, User, UserPlus, ChevronLeft, ChevronRight, Menu, Heart, Search, Bell } from "lucide-react"
+import { Home, MessageCircle, Plus, Grid, User, UserPlus, ChevronLeft, ChevronRight, Menu, Heart, Search, Bell, MessageCircle as ChatIcon, Camera } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 interface Character {
@@ -313,7 +313,17 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                               />
                             </div>
                             <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black via-black/90 to-transparent">
-                              <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
+                              <div className="flex items-center justify-between">
+                                <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
+                                <div className="flex gap-2">
+                                  <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
+                                    <ChatIcon className="w-3.5 h-3.5 text-white" />
+                                  </button>
+                                  <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
+                                    <Camera className="w-3.5 h-3.5 text-white" />
+                                  </button>
+                                </div>
+                              </div>
                             </div>
                           </button>
                         ) : (
@@ -344,7 +354,17 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                               </div>
 
                               <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black via-black/90 to-transparent">
-                                <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
+                                <div className="flex items-center justify-between">
+                                  <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
+                                  <div className="flex gap-2">
+                                    <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
+                                      <ChatIcon className="w-3.5 h-3.5 text-white" />
+                                    </button>
+                                    <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
+                                      <Camera className="w-3.5 h-3.5 text-white" />
+                                    </button>
+                                  </div>
+                                </div>
                               </div>
                             </button>
                           </div>
