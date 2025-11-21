@@ -216,10 +216,14 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
     const carousel = carouselRef.current
     if (carousel) {
       carousel.addEventListener("scroll", handleCarouselScroll)
-      // Scroll right by two cards on initial load
+      // Center first card on initial load
       setTimeout(() => {
+        // Calculate scroll to center first card: (containerWidth / 2) - (cardWidth / 2)
+        const containerWidth = carousel.clientWidth
+        const cardWidth = 300
+        const scrollLeft = (containerWidth / 2) - (cardWidth / 2)
         carousel.scrollTo({
-          left: 600,
+          left: scrollLeft,
           behavior: "auto",
         })
       }, 0)
