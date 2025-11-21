@@ -125,14 +125,14 @@ export function MobileChatRainyDayDares({
               {msg.sender === "user" ? (
                 <div className="flex flex-col items-end">
                   <p className="text-xs text-gray-400 mb-1">@jankycapybara</p>
-                  <div className="bg-white/10 rounded-2xl p-4 w-[70%]">
+                  <div className="bg-white/10 rounded-2xl p-4 w-full">
                     <p className="text-white leading-relaxed text-[14px]">{msg.text}</p>
                   </div>
                 </div>
               ) : (
                 <div className="flex flex-col items-start">
                   <p className="text-xs text-gray-400 mb-1">{characterName || "Character"}</p>
-                  <div className="bg-white/10 rounded-2xl p-4 w-[70%]">
+                  <div className="bg-white/10 rounded-2xl p-4 w-full">
                     <p className="text-white text-[14px] leading-relaxed whitespace-pre-wrap">
                       {msg.text.split("\n\n").map((paragraph, idx) => {
                         const parts = paragraph.split(/(".*?")/g)
