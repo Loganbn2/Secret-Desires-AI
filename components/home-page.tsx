@@ -288,7 +288,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
           {activeTab === "For You" && (
             <div className="w-full relative">
               <div className="overflow-x-auto scrollbar-hide" ref={carouselRef} onScroll={handleCarouselScroll}>
-                <div className="flex gap-4 px-[calc(50vw-150px)] py-4 min-w-fit">
+                <div className="flex gap-0 px-[calc(50vw-150px)] py-4 min-w-fit">
                   {loopedCharacters.map((character, index) => {
                     const scale = getCardScale(index)
                     return (
