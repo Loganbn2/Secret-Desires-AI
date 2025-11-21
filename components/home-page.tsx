@@ -184,8 +184,10 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
     }
   }
 
-  // Create infinite loop by repeating the array
-  const loopedCharacters = [...featuredCharacters, ...featuredCharacters, ...featuredCharacters]
+  // Create infinite loop by repeating the array multiple times for seamless scrolling
+  const loopedCharacters = Array(10)
+    .fill(null)
+    .flatMap(() => featuredCharacters)
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (carouselRef.current) {
