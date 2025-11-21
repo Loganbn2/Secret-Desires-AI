@@ -92,16 +92,21 @@ export function MobileChat({
             </button>
           </div>
 
-          {/* Center - Character Image */}
-          {characterImage && (
-            <div className="w-10 h-10 rounded-full overflow-hidden bg-white/10 flex-shrink-0">
-              <img
-                src={characterImage}
-                alt={characterName || "Character"}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
+          {/* Center - Character Image and Name */}
+          <div className="flex flex-col items-center">
+            {characterImage && (
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-white/10 flex-shrink-0 mb-1">
+                <img
+                  src={characterImage}
+                  alt={characterName || "Character"}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            {characterName && (
+              <span className="text-white text-xs font-semibold text-center">{characterName}</span>
+            )}
+          </div>
 
           {/* Right Section */}
           <div className="flex items-center gap-2">
