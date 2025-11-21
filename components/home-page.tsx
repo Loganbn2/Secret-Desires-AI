@@ -316,12 +316,12 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                               <div className="flex items-center justify-between mb-2">
                                 <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
                                 <div className="flex gap-2">
-                                  <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
+                                  <div className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors cursor-pointer">
                                     <ChatIcon className="w-3.5 h-3.5 text-white" />
-                                  </button>
-                                  <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
+                                  </div>
+                                  <div className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors cursor-pointer">
                                     <Camera className="w-3.5 h-3.5 text-white" />
-                                  </button>
+                                  </div>
                                 </div>
                               </div>
                               <p className="text-gray-300 text-xs leading-tight line-clamp-2 text-left">{character.description}</p>
@@ -358,12 +358,12 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                                 <div className="flex items-center justify-between mb-2">
                                   <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
                                   <div className="flex gap-2">
-                                    <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
+                                    <div className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors cursor-pointer">
                                       <ChatIcon className="w-3.5 h-3.5 text-white" />
-                                    </button>
-                                    <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
+                                    </div>
+                                    <div className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors cursor-pointer">
                                       <Camera className="w-3.5 h-3.5 text-white" />
-                                    </button>
+                                    </div>
                                   </div>
                                 </div>
                                 <p className="text-gray-300 text-xs leading-tight line-clamp-2 text-left">{character.description}</p>
