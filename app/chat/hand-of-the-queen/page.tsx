@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { MobileChat } from "@/components/mobile-chat"
-import { GlobalHeader } from "@/components/global-header"
 import { useRouter } from "next/navigation"
 import { X } from "lucide-react"
 import BlackjackGame from "@/components/blackjack-game"
@@ -28,7 +27,6 @@ export default function HandOfTheQueenChatPage() {
   return (
     <div className="min-h-screen bg-zinc-900 flex items-center justify-center">
       <div className="w-[375px] h-[750px] overflow-hidden flex flex-col relative">
-        <GlobalHeader />
         {showGameModal && selectedGame === null && (
           <>
             {/* Backdrop */}

@@ -1,7 +1,6 @@
 "use client"
 
 import { MobileChat } from "@/components/mobile-chat"
-import { GlobalHeader } from "@/components/global-header"
 import { useRouter } from "next/navigation"
 
 export default function ForbiddenCharmChatPage() {
@@ -14,7 +13,6 @@ export default function ForbiddenCharmChatPage() {
   return (
     <div className="min-h-screen bg-zinc-900 flex items-center justify-center">
       <div className="w-[375px] h-[750px] overflow-hidden flex flex-col">
-        <GlobalHeader />
         <MobileChat
           onBackClick={handleBackClick}
           characterImage="https://storage.googleapis.com/simula-public/assets/mockups/3.png"

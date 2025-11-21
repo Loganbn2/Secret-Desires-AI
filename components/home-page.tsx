@@ -1,6 +1,6 @@
 "use client"
-import { useState } from "react"
-import { Home, MessageCircle, Plus, Grid, User, UserPlus } from "lucide-react"
+import { useState, useRef, useEffect } from "react"
+import { Home, MessageCircle, Plus, Grid, User, UserPlus, ChevronLeft, ChevronRight, Menu, Heart, Search, Bell } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 interface Character {
@@ -173,6 +173,8 @@ interface HomePageProps {
 export function HomePage({ onCharacterSelect }: HomePageProps) {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState("For You")
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const [centerIndex, setCenterIndex] = useState(0)
 
   const handleCharacterClick = (character: Character) => {
     if (character.route) {
@@ -182,75 +184,79 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
     }
   }
 
+  // Create infinite loop by repeating the array
+  const loopedCharacters = [...featuredCharacters, ...featuredCharacters, ...featuredCharacters]
+
+  const scrollCarousel = (direction: "left" | "right") => {
+    if (carouselRef.current) {
+      const scrollAmount = 300 + 16 // card width + gap
+      const currentScroll = carouselRef.current.scrollLeft
+      const newScroll = direction === "left" ? currentScroll - scrollAmount : currentScroll + scrollAmount
+      carouselRef.current.scrollTo({
+        left: newScroll,
+        behavior: "smooth",
+      })
+    }
+  }
+
+  const handleCarouselScroll = () => {
+    if (carouselRef.current) {
+      const containerWidth = carouselRef.current.clientWidth
+      const scrollLeft = carouselRef.current.scrollLeft
+      const centerPosition = scrollLeft + containerWidth / 2
+
+      // Calculate which card is closest to center
+      const cardWidth = 280 + 16 // card width + gap
+      const approximateIndex = Math.round(centerPosition / cardWidth)
+      setCenterIndex(approximateIndex)
+    }
+  }
+
+  useEffect(() => {
+    const carousel = carouselRef.current
+    if (carousel) {
+      carousel.addEventListener("scroll", handleCarouselScroll)
+      // Scroll right by two cards on initial load
+      setTimeout(() => {
+        carousel.scrollTo({
+          left: 600,
+          behavior: "auto",
+        })
+      }, 0)
+      return () => carousel.removeEventListener("scroll", handleCarouselScroll)
+    }
+  }, [])
+
+  const getCardScale = (index: number) => {
+    return 1 // All cards at 100% size
+  }
+
   return (
-    <div className="w-full h-full bg-[#0a0613] text-white flex flex-col relative overflow-hidden">
-      {/* Blurred purple lights background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-10"></div>
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-8"></div>
-        <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-purple-500 rounded-full mix-blend-screen filter blur-3xl opacity-8"></div>
-        <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-purple-700 rounded-full mix-blend-screen filter blur-3xl opacity-8"></div>
-        <div className="absolute bottom-0 right-1/3 w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-8"></div>
+    <div className="w-full h-full bg-[#121212] text-white flex flex-col relative overflow-hidden">
+      {/* Fixed header */}
+      <div className="fixed top-8 left-1/2 transform -translate-x-1/2 px-3 py-3 bg-white/10 backdrop-blur-md flex items-center justify-around rounded-[50px] w-[calc(100%-32px)] z-50" style={{ maxWidth: "343px" }}>
+        <button className="text-white hover:text-gray-300 transition-colors">
+          <Menu className="w-5 h-5" />
+        </button>
+        <button className="flex items-center justify-center w-8 h-8 bg-pink-500/20 rounded-full hover:bg-pink-500/30 transition-colors">
+          <Heart className="w-5 h-5 text-pink-400" fill="currentColor" />
+        </button>
+        <button className="flex items-center justify-center w-8 h-8 hover:bg-white/10 rounded-full transition-colors">
+          <Search className="w-5 h-5 text-white" />
+        </button>
+        <div className="relative">
+          <button className="flex items-center justify-center w-8 h-8 hover:bg-white/10 rounded-full transition-colors">
+            <Bell className="w-5 h-5 text-white" />
+          </button>
+          <span className="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">18</span>
+        </div>
+        <button className="bg-pink-500 hover:bg-pink-600 text-white font-semibold text-sm px-4 py-2 rounded-full transition-colors">
+          Join Now
+        </button>
       </div>
 
       {/* Scrollable content area */}
-      <div className="flex-1 overflow-y-auto pb-20 relative z-10">
-        {/* Banner section with background image */}
-        <div
-          className="w-full h-[400px] bg-cover bg-no-repeat relative overflow-hidden flex-shrink-0"
-          style={{
-            backgroundImage: `url(https://storage.googleapis.com/simula-public/assets/mockups/20250121165637.png)`,
-            backgroundPosition: 'center -50px',
-          }}
-        >
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: 'linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 70%)',
-            }}
-          />
-          <div className="absolute bottom-[145px] left-0 right-0 flex justify-center">
-            <img
-              src="https://storage.googleapis.com/simula-public/assets/mockups/Play%20Now.png"
-              alt="Play Now"
-              className="h-24 object-contain"
-            />
-          </div>
-          <div className="absolute bottom-[110px] left-0 right-0 text-center px-3">
-            <p className="text-white font-bold text-[18px]">Why don't you shut up it's only a new student who cares?!</p>
-          </div>
-          <div className="absolute bottom-[25px] left-0 right-0 flex justify-center gap-2">
-            {[1, 2, 3, 4, 5].map((i) => {
-              const imageMap: { [key: number]: string } = {
-                1: 'https://storage.googleapis.com/simula-public/assets/mockups/1.png',
-                2: 'https://storage.googleapis.com/simula-public/assets/mockups/2.png',
-                3: 'https://storage.googleapis.com/simula-public/assets/mockups/20250121165637.png',
-                4: 'https://storage.googleapis.com/simula-public/assets/mockups/3.png',
-                5: 'https://storage.googleapis.com/simula-public/assets/mockups/4.png',
-              }
-              return (
-                <div
-                  key={i}
-                  className={`w-[50px] h-[65px] rounded-lg bg-cover ${
-                    i === 3
-                      ? 'border-2 border-white'
-                      : ''
-                  }`}
-                  style={{
-                    backgroundImage: `url(${imageMap[i]})`,
-                    backgroundPosition: 'center 0px',
-                    backgroundSize: 'cover',
-                  }}
-                ></div>
-              )
-            })}
-          </div>
-        </div>
-
-        <div className="px-4 py-3">
-          <h2 className="text-white font-bold text-[24px]">⭐ Characters</h2>
-        </div>
-
+      <div className="flex-1 overflow-y-auto pb-20 relative z-10 pt-20">
         <div className="flex gap-2 px-4 py-4 overflow-x-auto scrollbar-hide">
           {["For You", "Male", "Female", "Dynamic"].map((tab) => (
             <button
@@ -271,62 +277,93 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
 
         <div className="pt-4 w-full relative overflow-visible">
           {activeTab === "For You" && (
-            <div className="px-[20px]">
-              <div className="grid grid-cols-2 gap-[6px]">
-                {featuredCharacters.map((character) => (
-                  <div key={character.id}>
-                    {character.id === 18 ? (
-                      <button
-                        onClick={() => handleCharacterClick(character)}
-                        className="relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:scale-[1.02]"
+            <div className="w-full relative">
+              <div className="overflow-x-auto scrollbar-hide" ref={carouselRef} onScroll={handleCarouselScroll}>
+                <div className="flex gap-4 px-[calc(50vw-150px)] py-4 min-w-fit">
+                  {loopedCharacters.map((character, index) => {
+                    const scale = getCardScale(index)
+                    return (
+                      <div
+                        key={`${character.id}-${index}`}
+                        className="flex-shrink-0 transition-transform duration-300 flex items-center justify-center"
+                        style={{
+                          width: "300px",
+                          transform: `scale(${scale})`,
+                          transformOrigin: "center",
+                        }}
                       >
-                        {/* Character image */}
-                        <div className="aspect-[9/14] w-full">
-                          <img
-                            src={character.image || "/placeholder.svg"}
-                            alt={character.name}
-                            className="w-full h-full object-cover transition-all duration-300 group-hover:scale-110"
-                          />
-                        </div>
-                        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black via-black/90 to-transparent">
-                          <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
-                        </div>
-                      </button>
-                    ) : (
-                      <div className="relative">
-                        {/* DC Dark Legion overlay for Wonder Woman */}
-                        {character.id === 19 && (
+                        {character.id === 18 ? (
                           <button
-                            onClick={() => {
-                              // Handle DC Dark Legion button click
-                            }}
-                            className="absolute top-3 left-3 bg-white/10 hover:bg-white/20 text-white font-semibold text-[10px] py-1 px-2 rounded-lg transition-colors whitespace-nowrap backdrop-blur-sm border border-yellow-500 z-10"
-                            type="button"
+                            onClick={() => handleCharacterClick(character)}
+                            className="relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:brightness-110"
                           >
-                            Download DC Dark Legion
+                            {/* Character image */}
+                            <div className="aspect-[9/14] w-full">
+                              <img
+                                src={character.image || "/placeholder.svg"}
+                                alt={character.name}
+                                className="w-full h-full object-cover transition-all duration-300 group-hover:scale-110"
+                              />
+                            </div>
+                            <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black via-black/90 to-transparent">
+                              <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
+                            </div>
                           </button>
-                        )}
-                        <button
-                          onClick={() => handleCharacterClick(character)}
-                          className="relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:scale-[1.02]"
-                        >
-                          {/* Character image */}
-                          <div className="aspect-[9/14] w-full">
-                            <img
-                              src={character.image || "/placeholder.svg"}
-                              alt={character.name}
-                              className="w-full h-full object-cover transition-all duration-300 group-hover:scale-110"
-                            />
-                          </div>
+                        ) : (
+                          <div className="relative">
+                            {/* DC Dark Legion overlay for Wonder Woman */}
+                            {character.id === 19 && (
+                              <button
+                                onClick={() => {
+                                  // Handle DC Dark Legion button click
+                                }}
+                                className="absolute top-3 left-3 bg-white/10 hover:bg-white/20 text-white font-semibold text-[10px] py-1 px-2 rounded-lg transition-colors whitespace-nowrap backdrop-blur-sm border border-yellow-500 z-10"
+                                type="button"
+                              >
+                                Download DC Dark Legion
+                              </button>
+                            )}
+                            <button
+                              onClick={() => handleCharacterClick(character)}
+                              className="relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:brightness-110"
+                            >
+                              {/* Character image */}
+                              <div className="aspect-[9/14] w-full">
+                                <img
+                                  src={character.image || "/placeholder.svg"}
+                                  alt={character.name}
+                                  className="w-full h-full object-cover transition-all duration-300 group-hover:scale-110"
+                                />
+                              </div>
 
-                          <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black via-black/90 to-transparent">
-                            <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
+                              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black via-black/90 to-transparent">
+                                <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
+                              </div>
+                            </button>
                           </div>
-                        </button>
+                        )}
                       </div>
-                    )}
-                  </div>
-                ))}
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* Carousel navigation arrows below */}
+              <div className="flex items-center justify-center gap-4 mt-6">
+                <button
+                  onClick={() => scrollCarousel("left")}
+                  className="bg-white/20 hover:bg-white/30 text-white rounded-full p-2 transition-colors"
+                  aria-label="Scroll carousel left"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  onClick={() => scrollCarousel("right")}
+                  className="bg-white/20 hover:bg-white/30 text-white rounded-full p-2 transition-colors"
+                  aria-label="Scroll carousel right"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
             </div>
           )}
@@ -352,7 +389,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
       </div>
 
       <div className="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-[375px] bg-black border-t border-[#1a0f2e] z-1000">
-        <div className="flex items-center justify-around py-3 px-4 bg-[#0a0613]">
+        <div className="flex items-center justify-around py-3 px-4 bg-[#121212]">
           <button className="text-white">
             <Home className="w-6 h-6" />
           </button>

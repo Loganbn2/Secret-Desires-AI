@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import { MobileChat } from "@/components/mobile-chat"
-import { GlobalHeader } from "@/components/global-header"
 import { useRouter } from "next/navigation"
 import { X, ChevronRight } from "lucide-react"
 
@@ -31,7 +30,6 @@ export default function BonnieBunnyChatPage() {
   return (
     <div className="min-h-screen bg-zinc-900 flex items-center justify-center">
       <div className="w-[375px] h-[750px] overflow-hidden flex flex-col relative">
-        <GlobalHeader />
         {showAd && (
         <div className={`absolute left-0 right-0 z-50 transition-transform duration-500 ease-out ${showAd ? "translate-y-0" : "-translate-y-[200%]"}`} style={{ top: "56px" }}>
           <div className="relative mx-4 bg-black/40 backdrop-blur-md rounded-2xl shadow-2xl p-4">
