@@ -168,7 +168,7 @@ export function MobileChatRainyDayDares({
 
       {/* Ad Section - Pocket Paws */}
       <div className="relative z-10 px-4 py-3">
-        <div className="w-full bg-gradient-to-r from-pink-400 to-pink-500 rounded-2xl overflow-hidden relative h-[265px]">
+        <div className="w-full bg-gradient-to-r from-pink-200 to-pink-300 rounded-2xl overflow-hidden relative h-[265px]">
           {/* Paw prints background */}
           <div className="absolute top-[15%] left-[10%] text-6xl opacity-12 transform -rotate-[20deg]">🐾</div>
           <div className="absolute top-[40%] left-[5%] text-6xl opacity-12 transform rotate-[15deg]">🐾</div>
@@ -186,8 +186,8 @@ export function MobileChatRainyDayDares({
             <div className="flex flex-col justify-between h-full">
               {/* Text section */}
               <div className="flex flex-col gap-2 w-3/4">
-                <h2 className="text-4xl font-black text-gray-800 leading-tight">Pocket Paws</h2>
-                <p className="text-base text-gray-800 font-semibold leading-tight">
+                <h2 className="text-4xl font-black text-gray-700 leading-tight">Pocket Paws</h2>
+                <p className="text-base text-gray-700 font-semibold leading-tight">
                   Collect adorable dogs. Train and grow your pack!
                 </p>
               </div>
@@ -196,14 +196,14 @@ export function MobileChatRainyDayDares({
               <div className="flex gap-1.5">
                 <a
                   href="https://top-dogs.onelink.me/yWzU/pocketpaws"
-                  className="flex-1 bg-gray-800 hover:bg-gray-700 text-white font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center"
+                  className="flex-1 bg-pink-400 hover:bg-pink-500 text-white font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center"
                 >
                   Play Now
                 </a>
-                <button className="flex-1 bg-white hover:bg-gray-100 text-gray-800 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
+                <button className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
                   Pet
                 </button>
-                <button className="flex-1 bg-white hover:bg-gray-100 text-gray-800 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
+                <button className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
                   Treat
                 </button>
               </div>
