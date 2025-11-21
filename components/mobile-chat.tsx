@@ -193,6 +193,15 @@ export function MobileChat({
           </div>
         </div>
 
+        {/* Game Button */}
+        {gameButtonText && onGameButtonClick && (
+          <button
+            onClick={onGameButtonClick}
+            className="w-full bg-yellow-500/20 rounded-2xl px-5 py-3 hover:bg-yellow-500/30 transition-colors border border-yellow-500/40 text-yellow-100 text-[14px] font-medium"
+          >
+            {gameButtonText}
+          </button>
+        )}
       </div>
 
     </div>
