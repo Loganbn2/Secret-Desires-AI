@@ -221,7 +221,6 @@ export function MobileChatRainyDayDares({
           </div>
         </div>
           </div>
-        </div>
       </div>
 
       {/* Bottom Section */}
