@@ -185,7 +185,7 @@ export function MobileChatRainyDayDares({
           <div className="h-full flex flex-col justify-between p-4 relative z-2">
             <div className="flex flex-col justify-between h-full">
               {/* Text section */}
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2 w-3/5">
                 <h2 className="text-4xl font-black text-gray-800 leading-tight">Pocket Paws</h2>
                 <p className="text-base text-gray-800 font-semibold leading-tight">
                   Collect adorable dogs. Train and grow your pack!
