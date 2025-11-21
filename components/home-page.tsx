@@ -174,7 +174,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState("For You")
   const carouselRef = useRef<HTMLDivElement>(null)
-  const [centerIndex, setCenterIndex] = useState(0)
+  const [centerIndex, setCenterIndex] = useState(1)
 
   const handleCharacterClick = (character: Character) => {
     if (character.route) {
@@ -198,20 +198,17 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
         left: newScroll,
         behavior: "smooth",
       })
+      // Update center index based on direction
+      if (direction === "left") {
+        setCenterIndex(prev => prev - 1)
+      } else {
+        setCenterIndex(prev => prev + 1)
+      }
     }
   }
 
   const handleCarouselScroll = () => {
-    if (carouselRef.current) {
-      const containerWidth = carouselRef.current.clientWidth
-      const scrollLeft = carouselRef.current.scrollLeft
-      const centerPosition = scrollLeft + containerWidth / 2
-
-      // Calculate which card is closest to center
-      const cardWidth = 280 + 16 // card width + gap
-      const approximateIndex = Math.round(centerPosition / cardWidth)
-      setCenterIndex(approximateIndex)
-    }
+    // Don't update on scroll events, only on arrow clicks
   }
 
   useEffect(() => {
@@ -220,7 +217,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
       carousel.addEventListener("scroll", handleCarouselScroll)
       // Center third card on initial load, shifted right by 100px
       setTimeout(() => {
-        // Calculate scroll to center third card: (cardWidth + gap) * 2 + center offset
+        // Calculate scroll to center third card: start at card 3
         const containerWidth = carousel.clientWidth
         const cardWidth = 260
         const gap = 16
@@ -231,13 +228,14 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
           left: scrollLeft,
           behavior: "auto",
         })
+        // Card 2 (index 1) is already set as initially enlarged via useState(1)
       }, 0)
       return () => carousel.removeEventListener("scroll", handleCarouselScroll)
     }
   }, [])
 
   const getCardScale = (index: number) => {
-    return 1 // All cards at 100% size
+    return index === centerIndex ? 1.2 : 1 // Enlarge center card to 120%
   }
 
   return (
