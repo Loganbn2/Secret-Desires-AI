@@ -191,7 +191,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (carouselRef.current) {
-      const scrollAmount = 260 + 16 // card width + gap
+      const scrollAmount = 260 // card width
       const currentScroll = carouselRef.current.scrollLeft
       const newScroll = direction === "left" ? currentScroll - scrollAmount : currentScroll + scrollAmount
       carouselRef.current.scrollTo({
@@ -225,8 +225,8 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
         const cardWidth = 260
         const gap = 16
         const cardWithGap = cardWidth + gap
-        // Scroll to position the 3rd card (index 2) in the center, then shift right by 100px
-        const scrollLeft = cardWithGap * 2 + (containerWidth / 2) - (cardWidth / 2) + 100
+        // Scroll to position the 3rd card (index 2) in the center, then shift right by 95px
+        const scrollLeft = cardWithGap * 2 + (containerWidth / 2) - (cardWidth / 2) + 95
         carousel.scrollTo({
           left: scrollLeft,
           behavior: "auto",
