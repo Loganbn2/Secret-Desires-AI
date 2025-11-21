@@ -324,7 +324,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                                   </button>
                                 </div>
                               </div>
-                              <p className="text-gray-300 text-xs leading-tight line-clamp-2">{character.description}</p>
+                              <p className="text-gray-300 text-xs leading-tight line-clamp-2 text-left">{character.description}</p>
                             </div>
                           </button>
                         ) : (
@@ -366,7 +366,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                                     </button>
                                   </div>
                                 </div>
-                                <p className="text-gray-300 text-xs leading-tight line-clamp-2">{character.description}</p>
+                                <p className="text-gray-300 text-xs leading-tight line-clamp-2 text-left">{character.description}</p>
                               </div>
                             </button>
                           </div>
