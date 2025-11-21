@@ -220,18 +220,6 @@ export function MobileChatDuke({ onBackClick, characterImage, characterName }: M
             </button>
           </div>
         </div>
-
-        {/* Prompt Suggestions */}
-        <div className="flex flex-col gap-2">
-          <button className="bg-white/10 rounded-2xl px-5 py-3 flex items-center gap-3 hover:bg-white/20 transition-colors text-left">
-            <span className="text-lg flex-shrink-0">✨</span>
-            <span className="text-white text-[14px]">Tell me a funny joke</span>
-          </button>
-          <button className="bg-white/10 rounded-2xl px-5 py-3 flex items-center gap-3 hover:bg-white/20 transition-colors text-left">
-            <span className="text-lg flex-shrink-0">✨</span>
-            <span className="text-white text-[14px]">Play a fun game</span>
-          </button>
-        </div>
       </div>
     </div>
   )

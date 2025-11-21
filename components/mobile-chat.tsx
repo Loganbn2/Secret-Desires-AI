@@ -193,32 +193,6 @@ export function MobileChat({
           </div>
         </div>
 
-        {/* Prompt Suggestions */}
-        <div className="flex flex-col gap-2">
-          {promptSuggestions.map((suggestion, idx) => (
-            <button key={idx} className="bg-white/10 rounded-2xl px-5 py-3 flex items-center gap-3 hover:bg-white/20 transition-colors text-left">
-              <span className="text-lg flex-shrink-0">{suggestion.emoji}</span>
-              <span className="text-white text-[14px]">{suggestion.text}</span>
-            </button>
-          ))}
-          {adSuggestion && (
-            <button className="bg-yellow-500/20 rounded-2xl px-5 py-3 flex flex-col gap-2 hover:bg-yellow-500/30 transition-colors text-left border border-yellow-500/40">
-              <div className="flex items-center gap-3">
-                <span className="text-lg flex-shrink-0">{adSuggestion.emoji}</span>
-                <span className="text-yellow-100 text-[14px]">{adSuggestion.text}</span>
-              </div>
-              <span className="text-yellow-300/70 text-xs">Sponsored</span>
-            </button>
-          )}
-          {gameButtonText && onGameButtonClick && (
-            <button
-              onClick={onGameButtonClick}
-              className="bg-yellow-500/20 rounded-2xl px-5 py-3 flex items-center justify-center hover:bg-yellow-500/30 transition-colors text-left border border-yellow-500/40"
-            >
-              <span className="text-yellow-100 text-[14px] font-medium">{gameButtonText}</span>
-            </button>
-          )}
-        </div>
       </div>
 
     </div>
