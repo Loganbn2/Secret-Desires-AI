@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect, useRef } from "react"
-import { Menu, Phone, MoreVertical, Send, X } from "lucide-react"
+import { ChevronLeft, Menu, Phone, Send, Settings } from "lucide-react"
 import { Input } from "@/components/ui/input"
 
 interface Message {
@@ -14,9 +14,11 @@ interface Message {
 
 interface MobileChatMonopolyWorldProps {
   onBackClick: () => void
+  characterImage?: string
+  characterName?: string
 }
 
-export function MobileChatMonopolyWorld({ onBackClick }: MobileChatMonopolyWorldProps) {
+export function MobileChatMonopolyWorld({ onBackClick, characterImage, characterName = "Monopoly World" }: MobileChatMonopolyWorldProps) {
   const [message, setMessage] = useState("")
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -82,43 +84,40 @@ export function MobileChatMonopolyWorld({ onBackClick }: MobileChatMonopolyWorld
       {/* Content */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 backdrop-blur-sm bg-zinc-900">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={onBackClick}
-              className="text-gray-400 hover:text-white transition-colors"
-              aria-label="Menu"
-            >
-              <Menu className="w-6 h-6" />
-            </button>
-            <div className="w-12 h-12 rounded-full overflow-hidden bg-zinc-800">
-              <img src="/images/design-mode/monop.png" alt="Monopoly World" className="w-full h-full object-cover" />
+        <div className="border-b border-white/10 px-4 py-3">
+          <div className="flex items-center justify-between">
+            {/* Left Section */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={onBackClick}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center flex-shrink-0"
+              >
+                <ChevronLeft className="w-5 h-5 text-white" />
+              </button>
+              <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center flex-shrink-0">
+                <Menu className="w-5 h-5 text-white" />
+              </button>
             </div>
-            <div>
-              <h1 className="font-semibold text-white text-sm">Monopoly World</h1>
-              <p className="text-xs text-gray-400">By @boardgame</p>
+
+            {/* Center - Character Image and Name */}
+            <div className="flex flex-col items-center">
+              {characterImage && (
+                <div className="w-10 h-10 rounded-full overflow-hidden bg-white/10 mb-1">
+                  <img src={characterImage} alt={characterName} className="w-full h-full object-cover" />
+                </div>
+              )}
+              <span className="text-white text-sm font-semibold">{characterName}</span>
             </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <button className="rounded-full bg-zinc-800 flex items-center justify-center hover:bg-zinc-700 transition-colors w-6 h-6">
-              <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"
-                />
-              </svg>
-            </button>
-            <button className="rounded-full bg-zinc-800 flex items-center justify-center hover:bg-zinc-700 transition-colors h-6 w-6">
-              <MoreVertical className="w-5 h-5 text-gray-400" />
-            </button>
+
+            {/* Right Section */}
+            <div className="flex items-center gap-2">
+              <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center flex-shrink-0">
+                <Phone className="w-5 h-5 text-white" />
+              </button>
+              <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center flex-shrink-0">
+                <Settings className="w-5 h-5 text-white" />
+              </button>
+            </div>
           </div>
         </div>
 

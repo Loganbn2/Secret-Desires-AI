@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect, useRef } from "react"
-import { ChevronLeft, Phone, MoreVertical, Send, ChevronDown } from "lucide-react"
+import { ChevronLeft, Phone, Send, Menu, Settings } from "lucide-react"
 import { Input } from "@/components/ui/input"
 
 interface Message {
@@ -71,12 +71,42 @@ export function MobileChatMathTutor({ onBackClick, characterImage, characterName
     <div className="max-w-sm mx-auto bg-[#121212] text-white h-screen flex flex-col relative overflow-hidden">
       {/* Chat Area */}
       <div className="relative z-10 flex-1 overflow-y-auto px-4 py-4 flex flex-col">
-        {/* Chat Header Row */}
-        <div className="flex items-center gap-3 mb-4">
-          <button onClick={onBackClick} className="text-white hover:text-gray-200 transition-colors flex-shrink-0">
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-          <h1 className="font-semibold text-white text-lg">{characterName || "Chat"}</h1>
+        {/* Chat Header */}
+        <div className="border-b border-white/10 px-4 py-3 -mx-4 mb-4">
+          <div className="flex items-center justify-between">
+            {/* Left Section */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={onBackClick}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center flex-shrink-0"
+              >
+                <ChevronLeft className="w-5 h-5 text-white" />
+              </button>
+              <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center flex-shrink-0">
+                <Menu className="w-5 h-5 text-white" />
+              </button>
+            </div>
+
+            {/* Center - Character Image and Name */}
+            <div className="flex flex-col items-center">
+              {characterImage && (
+                <div className="w-10 h-10 rounded-full overflow-hidden bg-white/10 mb-1">
+                  <img src={characterImage} alt={characterName} className="w-full h-full object-cover" />
+                </div>
+              )}
+              <span className="text-white text-sm font-semibold">{characterName || "Chat"}</span>
+            </div>
+
+            {/* Right Section */}
+            <div className="flex items-center gap-2">
+              <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center flex-shrink-0">
+                <Phone className="w-5 h-5 text-white" />
+              </button>
+              <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center flex-shrink-0">
+                <Settings className="w-5 h-5 text-white" />
+              </button>
+            </div>
+          </div>
         </div>
 
         <div className="space-y-4 flex-1 overflow-y-auto">
