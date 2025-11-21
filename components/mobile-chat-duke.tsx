@@ -68,7 +68,7 @@ export function MobileChatDuke({ onBackClick, characterImage, characterName }: M
   }
 
   return (
-    <div className="max-w-sm mx-auto bg-[#0a0613] text-white h-screen flex flex-col relative overflow-hidden">
+    <div className="max-w-sm mx-auto bg-[#121212] text-white h-screen flex flex-col relative overflow-hidden">
       {/* Chat Area */}
       <div className="relative z-10 flex-1 overflow-y-auto px-4 py-4 flex flex-col">
         {/* Chat Header Row */}

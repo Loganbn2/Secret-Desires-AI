@@ -73,7 +73,7 @@ export function MobileChat({
   }
 
   return (
-    <div className="w-full h-full bg-[#0a0613] text-white flex flex-col relative overflow-hidden">
+    <div className="w-full h-full bg-[#121212] text-white flex flex-col relative overflow-hidden">
       {/* Chat Area */}
       <div className="relative z-10 flex-1 overflow-y-auto px-4 py-4 flex flex-col">
         {/* Chat Header Row */}
