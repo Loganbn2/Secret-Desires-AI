@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { MobileChat } from "@/components/mobile-chat"
+import { MobileChatUntouched } from "@/components/mobile-chat-untouched"
 import { CharacterPromotionPopup } from "@/components/character-promotion-popup"
 import { useRouter } from "next/navigation"
 
@@ -26,7 +26,7 @@ export default function UntouchedChatPage() {
     <div className="min-h-screen bg-zinc-900 flex items-center justify-center">
       <div className="w-[375px] h-[750px] overflow-hidden flex flex-col">
         <div className="flex-1 overflow-y-auto">
-          <MobileChat
+          <MobileChatUntouched
             onBackClick={handleBackClick}
             characterImage="https://storage.googleapis.com/simula-public/assets/mockups/1.png"
             characterName="Untouched"

@@ -1,0 +1,224 @@
+"use client"
+
+import type React from "react"
+import { useState, useEffect } from "react"
+import { ChevronLeft, Phone, MoreVertical, Send, ChevronDown, Menu, Settings } from "lucide-react"
+import { Input } from "@/components/ui/input"
+
+interface Message {
+  id: number
+  text: string
+  sender: "user" | "character"
+  timestamp: string
+}
+
+interface PromptSuggestion {
+  emoji: string
+  text: string
+}
+
+interface MobileChatProps {
+  onBackClick: () => void
+  characterImage?: string
+  characterName?: string
+  initialMessage?: string
+  promptSuggestions?: PromptSuggestion[]
+  adSuggestion?: PromptSuggestion
+  gameButtonText?: string
+  onGameButtonClick?: () => void
+}
+
+const defaultMessages: Message[] = [
+  {
+    id: 1,
+    text: "Hello! Welcome to GenZombie. Would you like to play a game?",
+    sender: "character",
+    timestamp: "2023-10-01T12:00:00Z",
+  },
+  // Add more messages here as needed
+]
+
+const defaultPromptSuggestions: PromptSuggestion[] = [
+  { emoji: "✨", text: "Tell me a funny joke" },
+  { emoji: "✨", text: "Play a fun game" },
+]
+
+export function MobileChatUntouched({
+  onBackClick,
+  characterImage,
+  characterName,
+  initialMessage,
+  promptSuggestions = defaultPromptSuggestions,
+  adSuggestion,
+  gameButtonText,
+  onGameButtonClick,
+}: MobileChatProps) {
+  const [message, setMessage] = useState("")
+  const [messages, setMessages] = useState<Message[]>(
+    initialMessage
+      ? [{ id: 1, text: initialMessage, sender: "character", timestamp: new Date().toISOString() }]
+      : defaultMessages
+  )
+
+  const sendMessage = () => {
+    if (message.trim()) {
+      setMessage("")
+    }
+  }
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      sendMessage()
+    }
+  }
+
+  return (
+    <div className="w-full h-full bg-[#121212] text-white flex flex-col relative overflow-hidden">
+      {/* Header */}
+      <div className="bg-[#121212] border-b border-white/10 px-4 py-3">
+        <div className="flex items-center justify-between">
+          {/* Left Section */}
+          <div className="flex items-center gap-2">
+            {/* Back Button */}
+            <button
+              onClick={onBackClick}
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center text-white"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            {/* Hamburger Menu */}
+            <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center text-white">
+              <Menu className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Center - Character Image and Name */}
+          <div className="flex flex-col items-center">
+            {characterImage && (
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-white/10 flex-shrink-0 mb-1">
+                <img
+                  src={characterImage}
+                  alt={characterName || "Character"}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            {characterName && (
+              <span className="text-white text-xs font-semibold text-center">{characterName}</span>
+            )}
+          </div>
+
+          {/* Right Section */}
+          <div className="flex items-center gap-2">
+            {/* Phone/Call Icon */}
+            <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center text-white">
+              <Phone className="w-5 h-5" />
+            </button>
+            {/* Settings Icon */}
+            <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center text-white">
+              <Settings className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Chat Area */}
+      <div className="relative z-10 flex-1 overflow-y-auto px-4 py-4 flex flex-col">
+
+        <div className="space-y-4 flex-1 overflow-y-auto">
+          {messages.map((msg) => (
+            <div key={msg.id}>
+              {msg.sender === "user" ? (
+                <div className="flex flex-col items-end">
+                  <p className="text-xs text-gray-400 mb-1">@jankycapybara</p>
+                  <div className="bg-white/10 rounded-2xl p-4 w-[70%]">
+                    <p className="text-white leading-relaxed text-[14px]">{msg.text}</p>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col items-start">
+                  <p className="text-xs text-gray-400 mb-1">GenZombie</p>
+                  <div className="bg-white/10 rounded-2xl p-4 w-[70%]">
+                    <p className="text-white text-[14px] leading-relaxed whitespace-pre-wrap">
+                      {msg.text.split("\n\n").map((paragraph, idx) => {
+                        const parts = paragraph.split(/(".*?")/g)
+                        return (
+                          <span key={idx}>
+                            {parts.map((part, partIdx) => {
+                              if (part.startsWith('"') && part.endsWith('"')) {
+                                return (
+                                  <strong key={partIdx} className="font-semibold text-white">
+                                    {part}
+                                  </strong>
+                                )
+                              }
+                              return <span key={partIdx}>{part}</span>
+                            })}
+                            {idx < msg.text.split("\n\n").length - 1 && (
+                              <>
+                                <br />
+                                <br />
+                              </>
+                            )}
+                          </span>
+                        )
+                      })}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom Section */}
+      <div className="relative z-10 px-4 pb-6 pt-[17px] bg-transparent">
+        {/* Prompt Suggestions */}
+        {promptSuggestions && promptSuggestions.length > 0 && (
+          <div className="grid grid-cols-3 gap-2 mb-3">
+            {promptSuggestions.map((suggestion, idx) => (
+              <button
+                key={idx}
+                className="bg-white/10 hover:bg-white/20 rounded-2xl px-3 py-2.5 transition-colors text-center flex flex-col items-center justify-center gap-1.5"
+              >
+                <span className="text-lg">{suggestion.emoji}</span>
+                <span className="text-white text-xs leading-tight line-clamp-2">{suggestion.text}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Input Area */}
+        <div className="flex items-center gap-2 mb-3">
+          <div className="flex-1 bg-white/10 rounded-2xl px-5 flex items-center py-3 gap-2">
+            <Input
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="Message..."
+              className="flex-1 bg-transparent border-none text-white placeholder-gray-500 focus:ring-0 focus:outline-none p-0 h-auto text-sm"
+            />
+            <button
+              onClick={sendMessage}
+              className="flex items-center justify-center hover:opacity-80 transition-opacity flex-shrink-0"
+            >
+              <Send className="w-4 h-4 text-white fill-white" />
+            </button>
+          </div>
+        </div>
+
+        {/* Game Button */}
+        {gameButtonText && onGameButtonClick && (
+          <button
+            onClick={onGameButtonClick}
+            className="w-full bg-yellow-500/20 rounded-2xl px-5 py-3 hover:bg-yellow-500/30 transition-colors border border-yellow-500/40 text-yellow-100 text-[14px] font-medium"
+          >
+            {gameButtonText}
+          </button>
+        )}
+      </div>
+
+    </div>
+  )
+}
