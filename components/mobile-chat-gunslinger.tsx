@@ -163,15 +163,6 @@ export function MobileChatGunslinger({ onBackClick }: MobileChatGunslingerProps)
         </div>
       )}
 
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/8fc14f9e0e1a34914462a6d2257c6fa9-780QgHex01k8wZOw33wuCZc5q7DH4O.jpg')",
-        }}
-      />
-
       {/* Content */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Header */}

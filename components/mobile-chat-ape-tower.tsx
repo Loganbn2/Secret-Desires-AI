@@ -125,15 +125,6 @@ export function MobileChatApeTower({ onBackClick }: MobileChatApeTowerProps) {
                     className="w-full bg-red-950 rounded-2xl mt-2 overflow-hidden relative"
                     style={{ height: "265px" }}
                   >
-                    {/* Background Image */}
-                    <div
-                      className="absolute inset-0 bg-cover bg-center"
-                      style={{
-                        backgroundImage:
-                          "url('https://storage.googleapis.com/simula-public/assets/imgs/apes-back.png')",
-                      }}
-                    />
-
                     {/* Decorations */}
                     <div className="absolute top-[10%] left-[8%] text-5xl opacity-[0.08] z-[1]">🎯</div>
                     <div className="absolute top-[35%] left-[5%] text-5xl opacity-[0.08] z-[1]">🏰</div>

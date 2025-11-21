@@ -84,22 +84,8 @@ export function MobileChatGamerGuy({ onBackClick }: MobileChatGamerGuyProps) {
         }`}
       >
         <div className="mx-4 mt-4 rounded-2xl overflow-hidden shadow-2xl">
-          {/* Background Image */}
           <div className="relative">
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage:
-                  "url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gemini-2.5-flash-image-preview_Make_the_player_hold_the_controller_as_if_he_is_playing_a_game-0-ryBT1C3tEaQAykUyHSbh76ZY3qGjpY.jpg')",
-                backgroundSize: "130%",
-                backgroundPosition: "15% center",
-              }}
-            />
-
-            {/* Dark blue overlay for readability */}
-            <div className="absolute inset-0 bg-blue-950/60" />
-
-            <div className="relative p-6 flex flex-col min-h-[280px]">
+            <div className="relative p-6 flex flex-col min-h-[280px] bg-blue-950">
               {/* Close button */}
               <button
                 onClick={() => setShowPopupAd(false)}
