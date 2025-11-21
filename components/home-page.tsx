@@ -294,7 +294,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                     return (
                       <div
                         key={`${character.id}-${index}`}
-                        className="flex-shrink-0 transition-transform duration-300 flex items-center justify-center"
+                        className="flex-shrink-0 transition-transform duration-300 flex items-center justify-center p-4"
                         style={{
                           width: "300px",
                           transform: `scale(${scale})`,
@@ -304,7 +304,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                         {character.id === 18 ? (
                           <button
                             onClick={() => handleCharacterClick(character)}
-                            className="relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:brightness-110"
+                            className="relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:brightness-110 w-full h-full"
                           >
                             {/* Character image */}
                             <div className="aspect-[9/14] w-full">
@@ -334,7 +334,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                             )}
                             <button
                               onClick={() => handleCharacterClick(character)}
-                              className="relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:brightness-110"
+                              className="relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:brightness-110 w-full h-full"
                             >
                               {/* Character image */}
                               <div className="aspect-[9/14] w-full">
