@@ -167,7 +167,7 @@ export function MobileChatRainyDayDares({
       </div>
 
       {/* Ad Section - Pocket Paws */}
-      <div className="relative z-10 px-2 py-3">
+      <div className="relative z-10 px-4 py-3">
         <div className="w-full bg-gradient-to-r from-pink-400 to-pink-500 rounded-2xl overflow-hidden relative h-[265px]">
           {/* Paw prints background */}
           <div className="absolute top-[15%] left-[10%] text-6xl opacity-12 transform -rotate-[20deg]">🐾</div>
