@@ -214,7 +214,10 @@ export function MobileChatRainyDayDares({
               <img
                 src="https://storage.googleapis.com/simula-public/assets/imgs/dog-2.png"
                 alt="Cute virtual dog"
-                className="w-full h-auto animate-bounce"
+                className="w-full h-auto"
+                style={{
+                  animation: "bounce 2s infinite",
+                }}
               />
             </div>
           </div>
