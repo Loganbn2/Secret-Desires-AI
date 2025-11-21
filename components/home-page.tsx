@@ -313,7 +313,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                               />
                             </div>
                             <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black via-black/90 to-transparent">
-                              <div className="flex items-center justify-between">
+                              <div className="flex items-center justify-between mb-2">
                                 <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
                                 <div className="flex gap-2">
                                   <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
@@ -324,6 +324,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                                   </button>
                                 </div>
                               </div>
+                              <p className="text-gray-300 text-xs leading-tight line-clamp-2">{character.description}</p>
                             </div>
                           </button>
                         ) : (
@@ -354,7 +355,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                               </div>
 
                               <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black via-black/90 to-transparent">
-                                <div className="flex items-center justify-between">
+                                <div className="flex items-center justify-between mb-2">
                                   <h4 className="text-white font-semibold text-base text-left">{character.name}</h4>
                                   <div className="flex gap-2">
                                     <button className="flex items-center justify-center w-6 h-6 bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">
@@ -365,6 +366,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                                     </button>
                                   </div>
                                 </div>
+                                <p className="text-gray-300 text-xs leading-tight line-clamp-2">{character.description}</p>
                               </div>
                             </button>
                           </div>
