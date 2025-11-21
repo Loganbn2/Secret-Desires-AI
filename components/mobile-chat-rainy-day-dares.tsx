@@ -196,14 +196,14 @@ export function MobileChatRainyDayDares({
               <div className="flex gap-1.5">
                 <a
                   href="https://top-dogs.onelink.me/yWzU/pocketpaws"
-                  className="flex-1 bg-gray-800 hover:bg-gray-700 text-white font-bold py-2 px-2 rounded-full transition-colors text-xs uppercase tracking-wider"
+                  className="flex-1 bg-gray-800 hover:bg-gray-700 text-white font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center"
                 >
                   Play Now
                 </a>
-                <button className="flex-1 bg-white hover:bg-gray-100 text-gray-800 font-bold py-2 px-2 rounded-full transition-colors text-xs uppercase tracking-wider">
+                <button className="flex-1 bg-white hover:bg-gray-100 text-gray-800 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
                   Pet
                 </button>
-                <button className="flex-1 bg-white hover:bg-gray-100 text-gray-800 font-bold py-2 px-2 rounded-full transition-colors text-xs uppercase tracking-wider">
+                <button className="flex-1 bg-white hover:bg-gray-100 text-gray-800 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
                   Treat
                 </button>
               </div>
