@@ -166,60 +166,60 @@ export function MobileChatRainyDayDares({
 
           {/* Ad Section - Pocket Paws */}
           <div className="relative z-10 -mx-4 px-4 py-3">
-        <div className="w-full bg-gradient-to-r from-pink-200 to-pink-300 rounded-2xl overflow-hidden relative h-[265px]">
-          {/* Paw prints background */}
-          <div className="absolute top-[15%] left-[10%] text-6xl opacity-12 transform -rotate-[20deg]">🐾</div>
-          <div className="absolute top-[40%] left-[5%] text-6xl opacity-12 transform rotate-[15deg]">🐾</div>
-          <div className="absolute top-[25%] right-[15%] text-6xl opacity-12 transform -rotate-[30deg]">🐾</div>
-          <div className="absolute bottom-[30%] left-[20%] text-6xl opacity-12 transform rotate-[25deg]">🐾</div>
-          <div className="absolute bottom-[15%] right-[10%] text-6xl opacity-12 transform -rotate-[15deg]">🐾</div>
+            <div className="w-full bg-gradient-to-r from-pink-200 to-pink-300 rounded-2xl overflow-hidden relative h-[265px]">
+              {/* Paw prints background */}
+              <div className="absolute top-[15%] left-[10%] text-6xl opacity-12 transform -rotate-[20deg]">🐾</div>
+              <div className="absolute top-[40%] left-[5%] text-6xl opacity-12 transform rotate-[15deg]">🐾</div>
+              <div className="absolute top-[25%] right-[15%] text-6xl opacity-12 transform -rotate-[30deg]">🐾</div>
+              <div className="absolute bottom-[30%] left-[20%] text-6xl opacity-12 transform rotate-[25deg]">🐾</div>
+              <div className="absolute bottom-[15%] right-[10%] text-6xl opacity-12 transform -rotate-[15deg]">🐾</div>
 
-          {/* Sponsored badge */}
-          <div className="absolute top-4 right-4 z-5 text-[10px] font-semibold text-gray-600 uppercase tracking-wider px-2.5 py-1 bg-white/40 rounded-full">
-            Sponsored
-          </div>
-
-          {/* Content */}
-          <div className="h-full flex flex-col justify-between p-4 relative z-2">
-            <div className="flex flex-col justify-between h-full">
-              {/* Text section */}
-              <div className="flex flex-col gap-2 w-3/4">
-                <h2 className="text-4xl font-black text-gray-700 leading-tight">Pocket Paws</h2>
-                <p className="text-base text-gray-700 font-semibold leading-tight">
-                  Collect adorable dogs. Train and grow your pack!
-                </p>
+              {/* Sponsored badge */}
+              <div className="absolute top-4 right-4 z-5 text-[10px] font-semibold text-gray-600 uppercase tracking-wider px-2.5 py-1 bg-white/40 rounded-full">
+                Sponsored
               </div>
 
-              {/* Buttons */}
-              <div className="flex gap-1.5">
-                <a
-                  href="https://top-dogs.onelink.me/yWzU/pocketpaws"
-                  className="flex-1 bg-pink-400 hover:bg-pink-500 text-white font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center"
-                >
-                  Play Now
-                </a>
-                <button className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
-                  Pet
-                </button>
-                <button className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
-                  Treat
-                </button>
+              {/* Content */}
+              <div className="h-full flex flex-col justify-between p-4 relative z-2">
+                <div className="flex flex-col justify-between h-full">
+                  {/* Text section */}
+                  <div className="flex flex-col gap-2 w-3/4">
+                    <h2 className="text-4xl font-black text-gray-700 leading-tight">Pocket Paws</h2>
+                    <p className="text-base text-gray-700 font-semibold leading-tight">
+                      Collect adorable dogs. Train and grow your pack!
+                    </p>
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="flex gap-1.5">
+                    <a
+                      href="https://top-dogs.onelink.me/yWzU/pocketpaws"
+                      className="flex-1 bg-pink-400 hover:bg-pink-500 text-white font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center"
+                    >
+                      Play Now
+                    </a>
+                    <button className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
+                      Pet
+                    </button>
+                    <button className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
+                      Treat
+                    </button>
+                  </div>
+                </div>
+
+                {/* Dog image */}
+                <div className="absolute top-1/2 right-5 transform -translate-y-1/2 w-32 flex items-center justify-center z-1">
+                  <img
+                    src="https://storage.googleapis.com/simula-public/assets/imgs/dog-2.png"
+                    alt="Cute virtual dog"
+                    className="w-full h-auto"
+                    style={{
+                      animation: "bounce 2s infinite",
+                    }}
+                  />
+                </div>
               </div>
             </div>
-
-            {/* Dog image */}
-            <div className="absolute top-1/2 right-5 transform -translate-y-1/2 w-32 flex items-center justify-center z-1">
-              <img
-                src="https://storage.googleapis.com/simula-public/assets/imgs/dog-2.png"
-                alt="Cute virtual dog"
-                className="w-full h-auto"
-                style={{
-                  animation: "bounce 2s infinite",
-                }}
-              />
-            </div>
-          </div>
-        </div>
           </div>
       </div>
 
