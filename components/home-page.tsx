@@ -218,15 +218,15 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
     const carousel = carouselRef.current
     if (carousel) {
       carousel.addEventListener("scroll", handleCarouselScroll)
-      // Center third card on initial load, shifted left by 150px
+      // Center third card on initial load, shifted right by 150px
       setTimeout(() => {
         // Calculate scroll to center third card: (cardWidth + gap) * 2 + center offset
         const containerWidth = carousel.clientWidth
         const cardWidth = 300
         const gap = 16
         const cardWithGap = cardWidth + gap
-        // Scroll to position the 3rd card (index 2) in the center, then shift left by 150px
-        const scrollLeft = cardWithGap * 2 + (containerWidth / 2) - (cardWidth / 2) - 150
+        // Scroll to position the 3rd card (index 2) in the center, then shift right by 150px
+        const scrollLeft = cardWithGap * 2 + (containerWidth / 2) - (cardWidth / 2) + 150
         carousel.scrollTo({
           left: scrollLeft,
           behavior: "auto",
