@@ -191,7 +191,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (carouselRef.current) {
-      const scrollAmount = 275 + 16 // card width + gap
+      const scrollAmount = 260 + 16 // card width + gap
       const currentScroll = carouselRef.current.scrollLeft
       const newScroll = direction === "left" ? currentScroll - scrollAmount : currentScroll + scrollAmount
       carouselRef.current.scrollTo({
@@ -222,7 +222,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
       setTimeout(() => {
         // Calculate scroll to center third card: (cardWidth + gap) * 2 + center offset
         const containerWidth = carousel.clientWidth
-        const cardWidth = 275
+        const cardWidth = 260
         const gap = 16
         const cardWithGap = cardWidth + gap
         // Scroll to position the 3rd card (index 2) in the center, then shift right by 100px
@@ -296,7 +296,7 @@ export function HomePage({ onCharacterSelect }: HomePageProps) {
                         key={`${character.id}-${index}`}
                         className="flex-shrink-0 transition-transform duration-300 flex items-center justify-center p-4"
                         style={{
-                          width: "275px",
+                          width: "260px",
                           transform: `scale(${scale})`,
                           transformOrigin: "center",
                         }}
