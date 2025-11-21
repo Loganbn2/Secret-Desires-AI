@@ -54,6 +54,35 @@ export function MobileChatRainyDayDares({
       ? [{ id: 1, text: initialMessage, sender: "character", timestamp: new Date().toISOString() }]
       : defaultMessages
   )
+  const [dogImage, setDogImage] = useState("https://storage.googleapis.com/simula-public/assets/imgs/dog-2.png")
+  const [hearts, setHearts] = useState<Array<{ id: number; x: number; y: number; moveX: number; moveY: number }>>([])
+
+  const createHearts = () => {
+    const heartCount = 8
+    const newHearts = Array.from({ length: heartCount }, (_, i) => ({
+      id: Date.now() + i,
+      x: (Math.random() * 60) - 30,
+      y: (Math.random() * 40) - 10,
+      moveX: (Math.random() * 80) - 40,
+      moveY: -80 - (Math.random() * 60),
+    }))
+    setHearts(newHearts)
+
+    // Remove hearts after animation completes
+    setTimeout(() => {
+      setHearts([])
+    }, 2000)
+  }
+
+  const handlePetClick = () => {
+    setDogImage("https://storage.googleapis.com/simula-public/assets/imgs/dog-4.png")
+    createHearts()
+  }
+
+  const handleTreatClick = () => {
+    setDogImage("https://storage.googleapis.com/simula-public/assets/imgs/dog-3.png")
+    createHearts()
+  }
 
   const sendMessage = () => {
     if (message.trim()) {
@@ -68,7 +97,20 @@ export function MobileChatRainyDayDares({
   }
 
   return (
-    <div className="w-full h-full bg-[#121212] text-white flex flex-col relative overflow-hidden">
+    <>
+      <style>{`
+        @keyframes heartFloat {
+          0% {
+            transform: translate(0, 0) scale(0.5) rotate(0deg);
+            opacity: 1;
+          }
+          100% {
+            transform: translate(var(--move-x, 0), var(--move-y, -100px)) scale(1.2) rotate(20deg);
+            opacity: 0;
+          }
+        }
+      `}</style>
+      <div className="w-full h-full bg-[#121212] text-white flex flex-col relative overflow-hidden">
       {/* Header */}
       <div className="bg-[#121212] border-b border-white/10 px-4 py-3">
         <div className="flex items-center justify-between">
@@ -198,25 +240,40 @@ export function MobileChatRainyDayDares({
                     >
                       Play Now
                     </a>
-                    <button className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
+                    <button onClick={handlePetClick} className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
                       Pet
                     </button>
-                    <button className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
+                    <button onClick={handleTreatClick} className="flex-1 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-2.5 px-2 rounded-full transition-colors text-xs uppercase tracking-wider flex items-center justify-center">
                       Treat
                     </button>
                   </div>
                 </div>
 
-                {/* Dog image */}
+                {/* Dog image with hearts */}
                 <div className="absolute top-1/2 right-5 transform -translate-y-1/2 w-32 flex items-center justify-center z-1">
                   <img
-                    src="https://storage.googleapis.com/simula-public/assets/imgs/dog-2.png"
+                    src={dogImage}
                     alt="Cute virtual dog"
                     className="w-full h-auto"
                     style={{
                       animation: "bounce 2s infinite",
                     }}
                   />
+                  {hearts.map((heart) => (
+                    <div
+                      key={heart.id}
+                      className="absolute text-2xl pointer-events-none"
+                      style={{
+                        left: `calc(50% + ${heart.x}px)`,
+                        top: `calc(50% + ${heart.y}px)`,
+                        animation: `heartFloat 1.5s ease-out forwards`,
+                        '--move-x': `${heart.moveX}px`,
+                        '--move-y': `${heart.moveY}px`,
+                      } as React.CSSProperties & { '--move-x': string; '--move-y': string }}
+                    >
+                      ❤️
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -246,5 +303,6 @@ export function MobileChatRainyDayDares({
         </div>
       </div>
     </div>
+    </>
   )
 }
