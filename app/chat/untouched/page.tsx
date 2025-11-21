@@ -34,6 +34,7 @@ export default function UntouchedChatPage() {
             promptSuggestions={[
               { emoji: "✨", text: "What draws you to me?" },
               { emoji: "✨", text: "Tell me something you've never told anyone" },
+              { emoji: "🐕", text: "Collect and train virtual pups on Pocket Paws" },
             ]}
             adSuggestion={{ emoji: "🐕", text: "Grow your connection with virtual dogs on Pocket Paws" }}
           />

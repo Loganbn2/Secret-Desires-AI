@@ -180,10 +180,16 @@ export function MobileChatUntouched({
             {promptSuggestions.map((suggestion, idx) => (
               <button
                 key={idx}
-                className="bg-white/10 hover:bg-white/20 rounded-2xl px-3 py-2.5 transition-colors text-center flex items-center justify-start gap-2"
+                className={`rounded-2xl px-3 py-2.5 transition-colors text-center flex items-center justify-start gap-2 ${
+                  idx === 2
+                    ? "bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40"
+                    : "bg-white/10 hover:bg-white/20"
+                }`}
               >
                 <span className="text-lg">{suggestion.emoji}</span>
-                <span className="text-white text-xs leading-tight">{suggestion.text}</span>
+                <span className={`text-xs leading-tight ${idx === 2 ? "text-amber-200" : "text-white"}`}>
+                  {suggestion.text}
+                </span>
               </button>
             ))}
           </div>
